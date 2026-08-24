@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<link rel="manifest" href="manifest.json">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Pulse - Pro Enterprise</title>
+    <style>
+        :root {
+            --bg-main: #090d16;
+            --card-bg: rgba(17, 24, 39, 0.85);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --accent: #f43f5e;
+            --text-main: #f3f4f6;
+            --text-muted: #9ca3af;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: radial-gradient(circle at 50% 0%, #1e1b4b 0%, var(--bg-main) 70%);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 560px;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--border-color);
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        /* الهيدر والتابات */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+        }
+
+        .brand h1 {
+            font-size: 20px;
+            margin: 0;
+            background: linear-gradient(135deg, #818cf8, #f43f5e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+        }
+
+        .brand span {
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 4px;
+            border-radius: 10px;
+            gap: 4px;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 6px 12px;
+            font-size: 12px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 2px 10px rgba(79, 70, 229, 0.4);
+        }
+
+        /* أقسام التابات */
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* لوحة التحليلات والإحصائيات */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 15px;
+            border-radius: var(--radius);
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            margin: 0 0 5px 0;
+            font-size: 22px;
+            color: #818cf8;
+        }
+
+        .stat-card p {
+            margin: 0;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        /* شريط التقدم */
+        .progress-container {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            width: 0%;
+            transition: width 0.4s ease;
+        }
+
+        /* مؤقت البومودورو */
+        .pomodoro-box {
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 20px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .timer-controls-row {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .timer-controls-row input {
+            width: 50px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 4px;
+        }
+
+        .timer-clock {
+            font-size: 36px;
+            font-weight: 800;
+            font-family: monospace;
+            color: #818cf8;
+            margin: 10px 0;
+            letter-spacing: 2px;
+        }
+
+        .t-btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .t-btn {
+            background: rgba(79, 70, 229, 0.15);
+            color: #818cf8;
+            border: 1px solid rgba(79, 70, 229, 0.3);
+            padding: 6px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .t-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* حقول الإدخال */
+        .input-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        input, select {
+            width: 100%;
+            box-sizing: border-box;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 12px;
+            color: white;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: var(--primary);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        select option {
+            background: #111827;
+            color: white;
+        }
+
+        .row-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .row-group > * {
+            flex: 1;
+        }
+
+        .lbl {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            display: block;
+        }
+
+        #addBtn {
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: 12px;
+            font-weight: bold;
+            font-size: 15px;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.1s;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.3);
+        }
+
+        #addBtn:hover { opacity: 0.92; }
+        #addBtn:active { transform: scale(0.98); }
+
+        /* تصفية المهام (Filters) */
+        .filters {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .filter-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 5px 10px;
+            font-size: 11px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn.active {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        /* قائمة المهام */
+        ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            max-height: 240px;
+            overflow-y: auto;
+            padding-left: 4px;
+        }
+
+        ul::-webkit-scrollbar { width: 4px; }
+        ul::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+
+        li {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 12px 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.2s;
+        }
+
+        li:hover { background: rgba(255, 255, 255, 0.05); }
+
+        .task-details h4 {
+            margin: 0 0 3px 0;
+            font-size: 14px;
+            color: #f3f4f6;
+        }
+
+        .task-details p {
+            margin: 2px 0;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        li.completed {
+            border-color: rgba(16, 185, 129, 0.3);
+            background: rgba(16, 185, 129, 0.03);
+        }
+
+        li.completed .task-details h4,
+        li.completed .task-details p {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            opacity: 0.6;
+        }
+
+        .task-actions {
+            display: flex;
+            gap: 5px;
+        }
+
+        .act-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            padding: 6px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: all 0.2s;
+        }
+
+        .btn-done:hover { background: rgba(16, 185, 129, 0.2); border-color: var(--success); }
+        .btn-edit:hover { background: rgba(245, 158, 11, 0.2); border-color: var(--warning); }
+        .btn-del:hover { background: rgba(239, 68, 68, 0.2); border-color: var(--danger); }
+
+        .footer-credit {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 11px;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border-color);
+            padding-top: 12px;
+        }
+
+        .footer-credit span {
+            color: #818cf8;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <div class="brand">
+                <h1>Academic Pulse</h1>
+                <span>Pro Edition v3.0</span>
+            </div>
+            <div class="nav-tabs">
+                <button class="tab-btn active" onclick="switchTab('schedule', this)">المهام</button>
+                <button class="tab-btn" onclick="switchTab('dashboard', this)">التحليلات</button>
+            </div>
+        </header>
+
+        <!-- تبويب جدول المهام -->
+        <div id="schedule" class="tab-content active">
+            
+            <!-- شريط التقدم -->
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span>معدل الإنجاز العام</span>
+                    <span id="progressText">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progressBar"></div>
+                </div>
+            </div>
+
+            <!-- إدخال المهام -->
+            <div class="input-stack">
+                <input type="text" id="taskTitle" placeholder="اسم المادة أو الواجب (مثال: شبكات حاسوب)">
+                
+                <div class="row-group">
+                    <div>
+                        <span class="lbl">نوع المهمة</span>
+                        <select id="taskType">
+                            <option value="واجب">واجب (Assignment)</option>
+                            <option value="امتحان">امتحان (Exam)</option>
+                            <option value="مشروع">مشروع (Project)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <span class="lbl">تاريخ التسليم</span>
+                        <input type="date" id="taskDate">
+                    </div>
+                </div>
+
+                <div class="row-group">
+                    <div>
+                        <span class="lbl">من الساعة</span>
+                        <input type="time" id="startTime">
+                    </div>
+                    <div>
+                        <span class="lbl">إلى الساعة</span>
+                        <input type="time" id="endTime">
+                    </div>
+                </div>
+
+                <button id="addBtn" onclick="addAcademicTask()">إضافة إلى جدول الدراسة</button>
+            </div>
+
+            <!-- الفلترة -->
+            <div class="filters">
+                <button class="filter-btn active" onclick="filterTasks('all', this)">الكل</button>
+                <button class="filter-btn" onclick="filterTasks('active', this)">النشطة</button>
+                <button class="filter-btn" onclick="filterTasks('completed', this)">المكتملة</button>
+            </div>
+
+            <!-- القائمة -->
+            <ul id="taskList"></ul>
+        </div>
+
+        <!-- تبويب التحليلات ولوحة التركيز -->
+        <div id="dashboard" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="statTotal">0</h3>
+                    <p>إجمالي المهام</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statCompleted">0</h3>
+                    <p>المنجزة</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="statPending">0</h3>
+                    <p>المتبقية</p>
+                </div>
+            </div>
+
+            <!-- مؤقت بومودورو -->
+            <div class="pomodoro-box">
+                <div class="timer-controls-row">
+                    <span>مدة التركيز:</span>
+                    <input type="number" id="customMinutes" value="25" min="1" max="90" onchange="setCustomTime()">
+                    <span>دقيقة</span>
+                </div>
+                <div class="timer-clock" id="timer">25:00</div>
+                <div class="t-btn-group">
+                    <button class="t-btn" onclick="startTimer()">بدء</button>
+                    <button class="t-btn" onclick="pauseTimer()">إيقاف</button>
+                    <button class="t-btn" onclick="resetTimer()">إعادة</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-credit">
+            تم التطوير بواسطة المبرمج <span>صالح ياسين</span>
+        </div>
+    </div>
+
+    <script>
+        // مؤقت بومودورو
+        let timerMinutes = 25;
+        let timerSeconds = 0;
+        let interval = null;
+        let isRunning = false;
+
+        function updateTimerDisplay() {
+            let m = timerMinutes < 10 ? "0" + timerMinutes : timerMinutes;
+            let s = timerSeconds < 10 ? "0" + timerSeconds : timerSeconds;
+            document.getElementById("timer").innerText = `${m}:${s}`;
+        }
+
+        function setCustomTime() {
+            if (isRunning) return;
+            let val = parseInt(document.getElementById("customMinutes").value);
+            if (val > 0) {
+                timerMinutes = val;
+                timerSeconds = 0;
+                updateTimerDisplay();
+            }
+        }
+
+        function startTimer() {
+            if (isRunning) return;
+            isRunning = true;
+            interval = setInterval(function() {
+                if (timerSeconds === 0) {
+                    if (timerMinutes === 0) {
+                        clearInterval(interval);
+                        alert("جلسة مذهلة يا صالح! انتهى الوقت بنجاح.");
+                        isRunning = false;
+                        return;
+                    }
+                    timerMinutes--;
+                    timerSeconds = 59;
+                } else {
+                    timerSeconds--;
+                }
+                updateTimerDisplay();
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(interval);
+            isRunning = false;
+        }
+
+        function resetTimer() {
+            clearInterval(interval);
+            isRunning = false;
+            setCustomTime();
+        }
+
+        // إدارة التابات
+        function switchTab(tabId, btn) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+            updateStats();
+        }
+
+        // تخزين وإدارة المهام بصيغة مصفوفة كائنات (JSON) لاحترافية البرمجة
+        let tasks = [];
+
+        window.onload = function() {
+            let saved = localStorage.getItem("academicTasksData");
+            if (saved) {
+                tasks = JSON.parse(saved);
+                renderTasks();
+            }
+        };
+
+        function addAcademicTask() {
+            let title = document.getElementById("taskTitle").value.trim();
+            let type = document.getElementById("taskType").value;
+            let date = document.getElementById("taskDate").value;
+            let start = document.getElementById("startTime").value;
+            let end = document.getElementById("endTime").value;
+
+            if (title === "") {
+                alert("الرجاء إدخال اسم المهمة!");
+                return;
+            }
+
+            let newTask = {
+                id: Date.now(),
+                title,
+                type,
+                date: date || "بدون تاريخ",
+                time: (start && end) ? `${start} - ${end}` : "وقت حر",
+                completed: false
+            };
+
+            tasks.push(newTask);
+            saveAndRender();
+            clearForm();
+        }
+
+        function renderTasks(filter = 'all') {
+            let ul = document.getElementById("taskList");
+            ul.innerHTML = "";
+
+            let filtered = tasks.filter(t => {
+                if (filter === 'active') return !t.completed;
+                if (filter === 'completed') return t.completed;
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                ul.innerHTML = `<li style="justify-content: center; color: var(--text-muted); font-size: 12px;">لا توجد مهام حالياً</li>`;
+                return;
+            }
+
+            filtered.forEach(t => {
+                let li = document.createElement("li");
+                if (t.completed) li.classList.add("completed");
+
+                li.innerHTML = `
+                    <div class="task-details">
+                        <h4>${t.title}</h4>
+                        <p>النوع: <span>${t.type}</span> | التاريخ: <span>${t.date}</span></p>
+                        <p>⏰ الوقت: <span>${t.time}</span></p>
+                    </div>
+                    <div class="task-actions">
+                        <button class="act-btn btn-done" onclick="toggleTask(${t.id})" title="إنجاز">✓</button>
+                        <button class="act-btn btn-edit" onclick="editTask(${t.id})" title="تعديل">✏️</button>
+                        <button class="act-btn btn-del" onclick="deleteTask(${t.id})" title="حذف">🗑️</button>
+                    </div>
+                `;
+                ul.appendChild(li);
+            });
+            updateStats();
+        }
+
+        function toggleTask(id) {
+            let t = tasks.find(item => item.id === id);
+            if (t) {
+                t.completed = !t.completed;
+                saveAndRender();
+            }
+        }
+
+        function deleteTask(id) {
+            tasks = tasks.filter(item => item.id !== id);
+            saveAndRender();
+        }
+
+        function editTask(id) {
+            let t = tasks.find(item => item.id === id);
+            if (!t) return;
+
+            document.getElementById("taskTitle").value = t.title;
+            document.getElementById("taskType").value = t.type;
+            if (t.date !== "بدون تاريخ") document.getElementById("taskDate").value = t.date;
+            
+            if (t.time.includes(" - ")) {
+                let parts = t.time.split(" - ");
+                document.getElementById("startTime").value = parts[0];
+                document.getElementById("endTime").value = parts[1];
+            }
+
+            tasks = tasks.filter(item => item.id !== id);
+            saveAndRender();
+        }
+
+        function filterTasks(type, btn) {
+            document.querySelectorAll('.filter-btn').forEach(el => el.classList.remove('active'));
+            btn.classList.add('active');
+            renderTasks(type);
+        }
+
+        function updateStats() {
+            let total = tasks.length;
+            let completed = tasks.filter(t => t.completed).length;
+            let pending = total - completed;
+            let percentage = total === 0 ? 0 : Math.round((completed / total) * 100);
+
+            document.getElementById("progressBar").style.width = percentage + "%";
+            document.getElementById("progressText").innerText = percentage + "%";
+
+            document.getElementById("statTotal").innerText = total;
+            document.getElementById("statCompleted").innerText = completed;
+            document.getElementById("statPending").innerText = pending;
+        }
+
+        function clearForm() {
+            document.getElementById("taskTitle").value = "";
+            document.getElementById("taskDate").value = "";
+            document.getElementById("startTime").value = "";
+            document.getElementById("endTime").value = "";
+        }
+
+        function saveAndRender() {
+            localStorage.setItem("academicTasksData", JSON.stringify(tasks));
+            renderTasks();
+        }
+    </script>
+</body>
+</html>
